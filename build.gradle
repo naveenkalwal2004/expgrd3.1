@@ -1,5 +1,6 @@
 plugins {
     id 'application'
+    id 'java'
 }
 repositories {
     mavenCentral()
@@ -17,4 +18,17 @@ tasks.register('prepareDocs', Copy) {
         include '**/*.html', '**/*.css', '**/*.js', '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'
     }
     into("$rootDir/docs")
+}
+dependencies
+        {
+            implementation("org.seleniumhq.selenium:selenium-java:4.44.0")
+            testImplementation("org.testng:testng:7.12.0")
+        }
+test{useTestNG()}
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'org.example.Main'
+        )
+    }
 }
